@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Writing Sample | Nico Nelissen</title>
+<meta name="description" content="Technical writing sample by Nico Nelissen: one legacy budgeting application documented for three readers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+  :root{
+    --ink:#15211D; --muted:#56655F; --faint:#88958F; --rule:#D5DCD7; --panel:#F3F5F2;
+    --accent:#2C6A55; --accent-soft:#E2EEE8;
+    --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+    color-scheme:light;
+    --ok-bg:#e5f3e9; --ok:#1d6a39; --part-bg:#fcf0d8; --part:#875700;
+    --gap-bg:#fae5e3; --gap:#a12f28; --man-bg:#e7edf8; --man:#2c4e8c;
+  }
+  @page{
+    size:A4; margin:15mm 16mm 16mm 16mm;
+    @bottom-left{content:"Nico Nelissen | Technical writing sample"; font:7.5pt "IBM Plex Mono", monospace; color:#56655F;}
+    @bottom-right{content:"Page " counter(page) " of " counter(pages); font:7.5pt "IBM Plex Mono", monospace; color:#56655F;}
+  }
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{margin:0; background:#fff; color:var(--ink); font:9.2pt/1.5 var(--f-body);}
+  .page{max-width:178mm; margin:0 auto;}
+  h1,h2,h3,h4{font-family:var(--f-display); font-weight:700; color:var(--ink); line-height:1.2;}
+  h1{font-size:25pt; margin:0 0 2mm;}
+  h2{font-size:16pt; margin:0 0 1mm;}
+  h3{font-size:12pt; margin:4.6mm 0 1.4mm; color:var(--accent);}
+  h4{font-size:10.5pt; margin:4mm 0 1mm;}
+  p{margin:0 0 2.4mm; orphans:3; widows:3;} li{break-inside:avoid;} h3,h4{break-after:avoid;}
+  code{font:8pt var(--f-mono); background:var(--panel); padding:0 .25em; border-radius:2px;}
+  strong{font-weight:600;}
+  .kicker{font:500 7.6pt var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:2mm;}
+  .byline{color:var(--muted); margin-bottom:7mm;}
+  .lede{font-size:10.6pt; line-height:1.55;}
+  table{width:100%; border-collapse:collapse; margin:1.5mm 0 3.5mm; font-size:8.9pt; line-height:1.4;}
+  th{text-align:left; font-weight:600; color:var(--muted); font-size:8pt; letter-spacing:.03em; border-bottom:1.2px solid var(--ink); padding:1.4mm 2mm 1.2mm 0;}
+  td{vertical-align:top; border-bottom:1px solid var(--rule); padding:1.5mm 2.5mm 1.5mm 0;}
+  tr{break-inside:avoid;} table.keep{break-inside:avoid;} th{break-after:avoid;}
+  .excerpt{break-before:page;}
+  .exhead{border-bottom:2px solid var(--accent); padding-bottom:2mm; margin-bottom:4mm;}
+  .exhead .meta{color:var(--muted); font-size:8.8pt;}
+  .why{background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 6px 6px 0; padding:2.6mm 4mm 1.2mm; margin:0 0 5mm; break-inside:avoid;}
+  .why .t{font:500 7.4pt var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2mm;}
+  .why ul{margin:0; padding-left:4mm;} .why li{margin-bottom:1.4mm;}
+  .doc{border-top:1px solid var(--rule); padding-top:3mm;}
+  .doc-title{font-family:var(--f-display); font-weight:700; font-size:13.5pt; margin:0 0 3mm;}
+  .purpose{font-style:italic; color:var(--muted);}
+  ul.rules{list-style:none; margin:0 0 2mm; padding:0;}
+  ul.rules li{display:flex; gap:2.6mm; padding:1.6mm 0; border-bottom:1px solid var(--rule); break-inside:avoid;}
+  ul.rules li:last-child{border-bottom:none;}
+  .cb{flex:0 0 3.2mm; height:3.2mm; border:1.2px solid var(--faint); border-radius:.7mm; margin-top:.9mm;}
+  .note{font-style:italic; color:var(--muted);}
+  .v{font-style:normal; font-weight:600; font-size:7.8pt; padding:.15mm 1.6mm .3mm; border-radius:6px; white-space:nowrap;}
+  .v-ok{background:var(--ok-bg); color:var(--ok);} .v-part{background:var(--part-bg); color:var(--part);}
+  .v-gap{background:var(--gap-bg); color:var(--gap);} .v-man{background:var(--man-bg); color:var(--man);}
+  ol.steps{margin:0 0 3mm; padding-left:6mm;} ol.steps li{margin-bottom:.6mm;}
+  ul.plain{margin:0 0 3mm; padding-left:5mm;} ul.plain li{margin-bottom:1mm;}
+  pre{font:7.9pt/1.45 var(--f-mono); background:var(--panel); border:1px solid var(--rule); padding:2.4mm 3mm; margin:1.5mm 0 3.5mm; white-space:pre-wrap; break-inside:avoid;}
+  blockquote{margin:2mm 0 3.5mm; padding:1mm 0 1mm 4mm; border-left:3px solid var(--rule); color:var(--muted); font-style:italic;}
+  .sev{font-weight:600; font-size:8pt;} .crit{color:var(--gap);} .high{color:var(--part);}
+  .small{font-size:8.6pt; color:var(--muted);}
+  figure{margin:2mm 0 4mm; break-inside:avoid;}
+  figure svg{width:100%; height:auto; display:block;}
+  .readers td:first-child{font-family:var(--f-display); font-weight:700; font-size:13pt; color:var(--accent); width:7mm;}
+  .aside{border:1px solid var(--rule); padding:2.4mm 4mm .6mm; margin-top:5mm; font-size:8.8pt; color:var(--muted); break-inside:avoid;}
+  .aside strong{color:var(--ink);}
+  .cont{color:var(--faint); font-size:8.4pt; font-style:italic; margin:-1mm 0 3mm;}
+  .back{display:inline-block; margin-bottom:8mm; font:500 .85rem var(--f-mono); color:var(--accent); text-underline-offset:3px;}
+  @media screen{
+    body{font-size:16px; padding:40px max(16px, env(safe-area-inset-left, 0px)) 64px;}
+    .page{max-width:820px;}
+    code{font-size:.85em;} pre{font-size:.82rem;} table{font-size:.9rem;} th{font-size:.8rem;}
+    h1{font-size:clamp(1.9rem,6vw,2.6rem);} .kicker,.why .t{font-size:.72rem;}
+    .tablewrap{overflow-x:auto;}
+  }
+  @media print{ .back{display:none;} }
+</style>
+</head>
+<body>
+<div class="page">
+<a class="back" href="./">&larr; Back to the portfolio</a>
+
+<!-- ============================================================ COVER -->
+<div class="kicker">Technical writing sample</div>
+<h1>Documenting a legacy application estate</h1>
+<div class="byline">Nico Nelissen &nbsp;·&nbsp; nico.nelissen@gmail.com &nbsp;·&nbsp; October 2026</div>
+
+<p class="lede">My employer, an agricultural cooperative, runs much of its finance, purchasing and warehouse work on two dozen in-house applications built on a low-code platform, with SQL Server underneath and SAP Business One as the finance system. Most of them were built years ago by people who have since moved on. What they actually do, meaning which rules they enforce and which they only appear to, was recorded in stored procedures and in a few people's memories.</p>
+
+<p>In 2026 I documented each of them from its source code and live configuration. I wrote the documentation standard the set follows, and I built the internal web application that serves the documents to the business, with search and a chat assistant that cites its sources. The documents are Markdown files kept in Git. The application reads them straight from the repository, so an approved edit is live without a deployment.</p>
+
+<p>Every excerpt that follows covers the <strong>same application, a budgeting tool</strong>, each written for a different reader:</p>
+
+<table class="readers">
+  <tr><th></th><th>Excerpt</th><th>Written for</th><th>What it has to achieve</th></tr>
+  <tr><td>1</td><td><strong>Business rules checklist</strong></td><td>Finance staff, no technical background assumed</td><td>Let a reviewer confirm, change or reject each rule the system follows before it is rebuilt</td></tr>
+  <tr><td>2</td><td><strong>Technical reference</strong></td><td>Developers and support analysts</td><td>State exactly what happens when a budget is sent to SAP, what can go wrong, and how to check whether it arrived</td></tr>
+  <tr><td>3</td><td><strong>Documentation standard</strong></td><td>Whoever writes or reviews the next document</td><td>Make the first two repeatable across two dozen applications and more than one author</td></tr>
+</table>
+
+<p>A short note before each excerpt explains the writing choices in it. Each excerpt is a page or two taken from a longer document: the full reference for this one application is over 13,000 words, and its checklist has 92 rules.</p>
+
+<div class="aside">
+  <p><strong>Confidentiality.</strong> Internal system, database and procedure names, staff counts, every security finding and the defect register entries have been removed or replaced with neutral equivalents. SAP's own table names are kept, because they are public and a reader in this field would expect them. Apart from those substitutions and some cuts for length, the text is as it was published internally.</p>
+  <p><strong>How it was produced.</strong> I used AI tools to help with source analysis and first drafts. Every claim was checked against the source code or live configuration, and I reviewed and edited every document.</p>
+</div>
+
+<!-- ============================================================ EXCERPT 1 -->
+<section class="excerpt">
+<div class="exhead">
+  <div class="kicker">Excerpt 1 of 3</div>
+  <h2>Business rules checklist</h2>
+  <div class="meta">For finance reviewers. Excerpt from the checklist for the budgeting application, 4 of its 14 sections.</div>
+</div>
+
+<div class="why">
+  <div class="t">Writing choices</div>
+  <ul>
+    <li><strong>Each rule can be answered with a yes or a no.</strong> A rule states what the application is meant to do, never what it fails to do. Whether the rule holds goes in the note that follows. "Nothing stops two people marking a scenario Final" gives a reviewer nothing to confirm. "There should be one Final scenario per cost centre and year", marked <em>partially enforced</em>, does.</li>
+    <li><strong>The verdict comes from a closed set of six phrases</strong> and always opens the note, so a reader learns them once. The knowledge-base application also reads them, which lets a reviewer filter the checklist to show only the gaps.</li>
+    <li><strong>Surprising behaviour is stated as behaviour.</strong> "A scenario's figures can be edited at any status, including after it has been sent to SAP" is often the most important line on the page, and it is phrased so a reviewer can say yes or no to it.</li>
+  </ul>
+</div>
+
+<div class="doc">
+<div class="doc-title">Budget Maintenance: Business Rules Checklist</div>
+
+<figure>
+<svg viewBox="0 0 700 272" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="11" fill="#1c2230" role="img" aria-label="Flow of a budget scenario from creation to SAP">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6374"/></marker></defs>
+  <g stroke="#5a6374" stroke-width="1.2" fill="none" marker-end="url(#a)">
+    <path d="M145,42 H178"/><path d="M330,42 H363"/><path d="M505,42 H538"/>
+    <path d="M617,76 V98"/><path d="M539,140 H517"/><path d="M617,180 V210"/>
+    <path d="M420,180 V210"/><path d="M325,140 H302"/><path d="M345,236 H233 V174"/><path d="M165,140 H147"/>
+  </g>
+  <g fill="#f5f7f9" stroke="#9aa6b2" stroke-width="1">
+    <rect x="5" y="12" width="140" height="62" rx="6"/>
+    <rect x="180" y="12" width="150" height="62" rx="6"/>
+    <rect x="365" y="12" width="140" height="62" rx="6"/>
+    <rect x="540" y="6" width="155" height="70" rx="6"/>
+    <path d="M617,100 L695,140 L617,180 L539,140 Z"/>
+    <path d="M420,100 L515,140 L420,180 L325,140 Z"/>
+    <rect x="165" y="108" width="135" height="64" rx="6"/>
+    <rect x="345" y="212" width="150" height="48" rx="6"/>
+    <rect x="5" y="100" width="140" height="80" rx="6" fill="#E2EEE8" stroke="#2C6A55"/>
+  </g>
+  <rect x="555" y="212" width="125" height="40" rx="6" fill="#fae5e3" stroke="#c98a85"/>
+  <g text-anchor="middle">
+    <text x="75" y="38">A scenario is created</text><text x="75" y="53">as a Draft</text>
+    <text x="255" y="31">Figures are built from</text><text x="255" y="46">SAP actuals, another</text><text x="255" y="61">scenario, or blank</text>
+    <text x="435" y="31">Figures are adjusted:</text><text x="435" y="46">by percentage, a new</text><text x="435" y="61">total, or a pattern</text>
+    <text x="617" y="25" font-weight="600">Marked Final</text><text x="617" y="40">Other scenarios for the</text><text x="617" y="54">same cost centre and</text><text x="617" y="68">year go back to Draft</text>
+    <text x="617" y="130">Sent to SAP: is it</text><text x="617" y="144">Final and not</text><text x="617" y="158">deleted?</text>
+    <text x="420" y="130">Does SAP already hold</text><text x="420" y="144">a budget for this cost</text><text x="420" y="158">centre and year?</text>
+    <text x="232" y="128">Accounts with a non-zero</text><text x="232" y="143">annual total are queued,</text><text x="232" y="158">twelve months each</text>
+    <text x="420" y="232">Its deletion is</text><text x="420" y="247">queued first</text>
+    <text x="617" y="236" fill="#a12f28">Refused, with a message</text>
+    <text x="75" y="122">A background service</text><text x="75" y="137">posts it to SAP.</text><text x="75" y="152">The result is not</text><text x="75" y="167">recorded; check SAP</text>
+  </g>
+  <g font-size="10" fill="#5a6374">
+    <text x="624" y="199">No</text><text x="519" y="133">Yes</text><text x="427" y="199">Yes</text><text x="306" y="133">No</text>
+  </g>
+</svg>
+</figure>
+
+<p class="purpose">Purpose: This lists the business rules this application currently follows, as built. Please review each rule and mark whether it is still correct, needs to change, or should be removed, before we rebuild this application. No technical knowledge required.</p>
+
+<h4>Status and the one-Final rule</h4>
+<ul class="rules">
+  <li><span class="cb"></span><div><strong>A scenario is always created as a Draft, whether it is built from scratch or imported from SAP.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>Marking a scenario Final moves every other scenario for the same cost centre and the same year back to Draft, so the Final one is the current version for that cost centre and year.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>There should be one Final scenario per cost centre and year.</strong> <span class="note">How it's enforced today: <span class="v v-part">partially enforced</span>. The demotion achieves it in normal use, but nothing prevents two people marking different scenarios Final at the same moment, and nothing in the stored data guarantees it afterwards.</span></div></li>
+  <li><span class="cb"></span><div><strong>Only a scenario marked Final can be sent to SAP. A Draft or Cancelled one is refused, with a message saying only Final scenarios can be integrated.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>A scenario's figures can be edited at any status, including after it has been marked Final and after it has been sent to SAP. Marking a scenario Final fixes which version is current. It does not freeze the numbers.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>. The figure-editing actions do not look at the status.</span></div></li>
+</ul>
+
+<h4>Adjusting figures</h4>
+<ul class="rules">
+  <li><span class="cb"></span><div><strong>A new annual total is spread across the year either by a saved distribution pattern, or by keeping the line's own existing monthly shape so a seasonal profile is not flattened.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>Keeping the line's existing shape needs the line to have an annual total to work from. A line that currently adds up to zero, or has a blank month, cannot be spread this way.</strong> <span class="note">How it's enforced today: <span class="v v-gap">not enforced</span>. The adjustment fails or empties the line rather than refusing with a message.</span></div></li>
+</ul>
+
+<h4>Distribution patterns</h4>
+<ul class="rules">
+  <li><span class="cb"></span><div><strong>A distribution pattern's total has to be exactly 100 to be accepted, with no tolerance for rounding.</strong> <span class="note">How it's enforced today: <span class="v v-part">partially enforced</span>. Added on 2026-08-12: the total is rounded to one decimal place before it is checked, so anything from 99.96 to 100.04 is accepted as 100. The difference is small on one line and adds up across a scenario. Please confirm whether a small tolerance is acceptable, or whether the total must be exact.</span></div></li>
+</ul>
+
+<h4>Sending a budget to SAP</h4>
+<ul class="rules">
+  <li><span class="cb"></span><div><strong>Sending a budget does not write to SAP directly. It places a set of instructions on a shared queue, and a background service posts them to SAP afterwards. When the action finishes, the budget has been queued. It is not yet in SAP.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>Sending replaces rather than adds. If SAP already holds a budget for that cost centre and financial year, its deletion is queued first and the new one is queued behind it, so SAP ends up with one budget per cost centre and year rather than two.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>Only accounts whose twelve months add up to something other than zero are sent. An account whose months cancel each other out over the year is left out of the submission.</strong> <span class="note">How it's enforced today: <span class="v v-ok">enforced automatically</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>An account with any month left blank is also left out of the submission entirely, however large its other months are.</strong> <span class="note">How it's enforced today: <span class="v v-gap">not enforced</span>. Nothing reports the omission. The account simply does not reach SAP.</span></div></li>
+  <li><span class="cb"></span><div><strong>Each account should reach SAP once. If the same account appears on the scenario more than once, it is queued once per line and SAP receives two entries for it.</strong> <span class="note">How it's enforced today: <span class="v v-gap">not enforced</span>.</span></div></li>
+  <li><span class="cb"></span><div><strong>Confirming that a sent budget reached SAP is done by checking the queue's result and then the budget in SAP for that cost centre and year, comparing the accounts and all twelve monthly values.</strong> <span class="note">How it's enforced today: <span class="v v-man">enforced only by user discipline / manual process</span>. The application does not report the outcome of a send, and keeps no record of it against the scenario.</span></div></li>
+</ul>
+<p class="cont">Ten further sections follow in the full checklist, among them importing from SAP, spreadsheet import, GL templates, comparing scenarios, deleting a scenario, and record keeping and access.</p>
+</div>
+</section>
+
+<!-- ============================================================ EXCERPT 2 -->
+<section class="excerpt">
+<div class="exhead">
+  <div class="kicker">Excerpt 2 of 3</div>
+  <h2>Technical reference</h2>
+  <div class="meta">For developers and support staff. Excerpt from the "ERP and SAP Integration", "Operational Support" and "Known Defects" sections of the budgeting application's reference document.</div>
+</div>
+
+<div class="why">
+  <div class="t">Writing choices</div>
+  <ul>
+    <li><strong>The verbs say what actually happens.</strong> The button is labelled "Send to SAP", but the procedure behind it only queues work for another service to post. The document says "queues" every time. A sentence like "it creates the SAP budget" would send a support analyst to look in the wrong place for a failure.</li>
+    <li><strong>Each mechanism is followed by its consequences.</strong> The amount rules are short. The reader needs the three side-effects they cause, including a single blank month that silently drops a whole account.</li>
+    <li><strong>The support guidance says what to check before acting,</strong> including when <em>not</em> to press Send again. Each finding in the defect register carries its effect and a recommended fix, so the register can go straight into a rebuild backlog.</li>
+  </ul>
+</div>
+
+<div class="doc">
+<h3>Send to SAP: exact behaviour</h3>
+<p><code>usp_Budget_SendToERP(@ScenarioId)</code> performs the following:</p>
+<ol class="steps">
+  <li>Starts a local SQL transaction.</li>
+  <li>Rejects a scenario whose status is not <code>Final</code> with <em>Only scenarios with a status of "Final" can be integrated.</em></li>
+  <li>Rejects a deleted scenario with <em>Deleted scenarios cannot be integrated.</em></li>
+  <li>Reads the SAP fiscal-year start date from <code>OACP</code>.</li>
+  <li>Locates any existing SAP budget (<code>OBGS</code>) for the same fiscal year and cost centre.</li>
+  <li>If one is found, queues its deletion through <code>erp.BudgetScenarioAdd</code> with <code>@Action = 'Delete'</code>.</li>
+  <li>Queues a replacement budget scenario through <code>erp.BudgetScenarioAdd</code>.</li>
+  <li>For every eligible account, queues a budget header through <code>erp.BudgetHeaderAdd</code>.</li>
+  <li>Queues twelve period lines, numbered 0 to 11, through <code>erp.BudgetLineAdd</code>.</li>
+  <li>Calls <code>erp.TransactionPost</code> for the assembled ERP transaction.</li>
+  <li>Commits the local SQL transaction.</li>
+</ol>
+<p>No <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> against SAP's budget tables, <code>OBGS</code> and <code>BGT1</code>, occurs in this procedure.</p>
+<p>Steps 5 to 7 run inside the account cursor, guarded by a first-iteration test, not before it. If the cursor returns no rows the scenario is never queued, <code>@ERPTransactionId</code> keeps its initial value of <code>-1</code>, and step 10 posts that value. This is the mechanism behind BM-04.</p>
+
+<h3>Amount conversion rules</h3>
+<p>Only accounts whose sum of <code>M1</code> to <code>M12</code> is non-zero are included. The sign of that annual sum chooses the debit or credit side for all twelve months:</p>
+<ul class="plain">
+  <li>Annual sum greater than zero: every monthly value is sent as a debit, and the credit is zero.</li>
+  <li>Annual sum less than zero: the negated monthly value is sent as a credit, and the debit is zero.</li>
+</ul>
+<p>This has three consequences:</p>
+<ul class="plain">
+  <li>An account whose monthly values net to zero over the year is omitted, even when individual months are non-zero.</li>
+  <li>A mixed-sign account can produce a negative debit or credit for a month, because the annual sign, not the month's own sign, decides the side.</li>
+  <li>An account with any <code>NULL</code> month is omitted entirely. The selection is <code>HAVING SUM(M1+…+M12) &lt;&gt; 0</code> over unguarded columns, so one <code>NULL</code> makes the sum <code>NULL</code>, the comparison evaluates to unknown, and the row fails the <code>HAVING</code>. A single blank month therefore removes a whole GL account from the submission, silently and regardless of its value.</li>
+</ul>
+<p>Finance and the SAP integration owner must confirm whether these behaviours are acceptable.</p>
+
+<h3>Queue and reconciliation semantics</h3>
+<p>The source shows no local record of the ERP transaction ID, queue state, final SAP result, error message or completion timestamp. The scenario list's "exists in SAP" indicator is derived from live <code>OBGS</code> data each time the list is drawn. It is not an integration-success flag, and it matches on scenario name as well as cost centre and year, whereas the send matches on cost centre and year only.</p>
+<p>Resubmission behaves as a replacement. If SAP currently holds a budget for the cost centre and year, the procedure queues its deletion and then queues a new one. There is no idempotency key and no lock that would stop two sends of the same scenario from running at once.</p>
+
+<h3>Failure modes</h3>
+<table>
+  <tr><th style="width:27%">Failure mode</th><th style="width:36%">Observable effect</th><th>Recovery concern</th></tr>
+  <tr><td>SAP HANA connection unavailable</td><td>Scenario screens, account lookups, actuals imports or submission fail</td><td>The local transaction may roll back, but the connection must be restored before a retry</td></tr>
+  <tr><td>Queue accepts the transaction, SAP processing later fails</td><td>The action completed normally, but no budget reaches SAP</td><td>The scenario stores no queue status or error, so nothing in the application shows the failure</td></tr>
+  <tr><td>Send to SAP pressed again</td><td>Another delete-and-replace transaction is queued</td><td>Nothing prevents competing replacements of the same budget</td></tr>
+</table>
+
+<h3>Reconciliation and safe rerun</h3>
+<p>Before treating a submission as complete, support should check the ERP transaction's result in the queue and then confirm the expected budget in SAP (<code>OBGS</code> and <code>BGT1</code>) for the fiscal year and cost centre. Compare every GL account and all twelve monthly values, paying particular attention to accounts that net to zero over the year and accounts with mixed signs. The "exists in SAP" indicator alone is not enough, because its match key differs from the one the send uses.</p>
+<p><strong>Do not rerun Send to SAP only because the action returned and no SAP data is visible.</strong> First identify the original ERP transaction and its final state. If that state cannot be established, involve the integration owner before resubmitting, because a rerun queues another delete-and-replace.</p>
+
+<h3>Known defects and control gaps</h3>
+<p>The full register holds 33 entries. Each records a severity, the verified gap, its potential effect and a recommended control, so the register can go straight into a rebuild backlog. Identifiers are stable and are cited from the checklist and the gap analysis. An entry is re-rated in place, never renumbered.</p>
+<p class="small">The register entries themselves are internal and are not reproduced in this sample.</p>
+</div>
+</section>
+
+<!-- ============================================================ EXCERPT 3 -->
+<section class="excerpt">
+<div class="exhead">
+  <div class="kicker">Excerpt 3 of 3</div>
+  <h2>Documentation standard</h2>
+  <div class="meta">For authors and reviewers. Excerpt from the Application Documentation Standard, version 2.1, which governs the structure, evidence and wording of every document in the set.</div>
+</div>
+
+<div class="why">
+  <div class="t">Writing choices</div>
+  <ul>
+    <li><strong>Every rule gives its reason,</strong> and usually the problem that led to it. People who understand why a rule exists can apply it to cases it doesn't cover. People who don't will work around it.</li>
+    <li><strong>The standard is written from measurement.</strong> Version 2.0 exists because an audit found that 221 of 1,092 business rules could not be read by the knowledge-base application. Five rounds of revision had each invented their own checklist format. The standard also records how much of the repository meets it today, so a document that falls short is not mistaken for proof that a rule is optional.</li>
+    <li><strong>Part of its audience is software.</strong> The checklist format is parsed by the application, so the standard spells out which properties the parser relies on and why. Where the standard and the parser disagree, it says the parser wins.</li>
+  </ul>
+</div>
+
+<div class="doc">
+<h3>Required language</h3>
+<p>Use precise statements:</p>
+<table>
+  <tr><th style="width:40%">Avoid</th><th>Use</th></tr>
+  <tr><td>Creates the SAP document</td><td>Queues an ERP transaction, unless synchronous creation is verified</td></tr>
+  <tr><td>Integration succeeded</td><td>Local submission completed, unless downstream success is reconciled</td></tr>
+  <tr><td>Enforces separation of duties</td><td>Records separate user fields, unless inequality is validated</td></tr>
+  <tr><td>Only one Final is allowed</td><td>The edit procedure demotes other rows, unless uniqueness is constrained</td></tr>
+  <tr><td>The transaction is atomic</td><td>The local SQL changes are atomic; external queued work is asynchronous</td></tr>
+  <tr><td>The lookup restricts access</td><td>The lookup limits the choices presented; authorisation is controlled elsewhere</td></tr>
+</table>
+
+<h3>Absent versus unverifiable</h3>
+<p><strong>Never report an object as missing when it is only missing from the copy you read.</strong> Where a restored or scripted copy is incomplete, say so with a rate rather than a judgement: report the proportion of configuration bindings that fail to resolve. A rate near zero means an object absent from that copy is genuinely absent. A high rate means the copy is partial. In this estate the partial copies systematically omit every procedure that queries SAP directly, because a script-based load cannot create them without the linked server.</p>
+<blockquote>A configuration finding is a finding, and a missing procedure is not.</blockquote>
+<p>That an action is inactive, or a feature is attached to nothing, is a statement about live configuration. That a procedure is absent is a statement about the copy. The two must never be presented with the same confidence.</p>
+
+<h3>Rules are stated positively</h3>
+<p>State the rule as the thing the application is meant to do, then let the verdict say whether it holds. Never state a rule as an absence and then mark it unenforced. The double negative cannot be reviewed, because a reviewer has nothing to confirm or reject.</p>
+<table class="keep">
+  <tr><th style="width:42%">Do not write</th><th>Write</th></tr>
+  <tr><td><strong>Nothing stops two people marking a scenario Final.</strong> … <em>not enforced</em></td><td><strong>There should be one Final scenario per cost centre and year.</strong> … <em>partially enforced: the demotion achieves it in normal use, but nothing prevents two people marking scenarios Final at the same moment.</em></td></tr>
+</table>
+<p>The same applies to a rule that describes a fault. Put the rule the business would want in the statement, and the fault in the note.</p>
+
+<h3>The rule line</h3>
+<p>Every checklist rule is exactly one line:</p>
+<pre>- [ ] **&lt;the rule, stated positively&gt;** _How it's enforced today: &lt;verdict&gt; — &lt;mechanism&gt;._</pre>
+<p>Five properties are not stylistic. Breaking any of them silently removes the rule from the review application's enforcement filter:</p>
+<table>
+  <tr><th style="width:38%">Property</th><th>Why</th></tr>
+  <tr><td>One physical line</td><td>The parser scans line by line, so a wrapped rule is stored cut off at the first line break</td></tr>
+  <tr><td>The italic note follows the bold statement immediately</td><td>Any prose between them makes the parse fail outright</td></tr>
+  <tr><td>The note opens with <em>How it's enforced today:</em></td><td>It is the only prefix recognised</td></tr>
+  <tr><td>The verdict is not bolded</td><td>Bold at the head of the note becomes part of the phrase being matched, so nothing matches</td></tr>
+  <tr><td>The verdict ends at an em dash, comma, semicolon or full stop</td><td>A hyphen is not a clause break, so without one of these the whole note is treated as the verdict</td></tr>
+</table>
+<p>The parsing function in the application is the authority. Where this standard and that function disagree, the function wins and this standard is wrong.</p>
+
+<h3>No overall coverage percentage</h3>
+<p><strong>Do not publish a single overall coverage figure.</strong> Where an earlier revision carried one, withdraw it explicitly rather than restating it at a corrected value, and give the reasoning. There are three arguments, and this estate has demonstrated all three:</p>
+<ol class="steps">
+  <li><strong>It averages over evidence of different kinds.</strong> A document with complete configuration evidence and no data evidence is not usefully described by one number.</li>
+  <li><strong>It goes stale silently.</strong> A gap described in prose that is out of date reads as out of date. A number reads as current. One gap analysis published 86 percent for a month while half of what it scored turned out not to be wired into the application at all.</li>
+  <li><strong>The largest remaining gaps are usually not coverage gaps.</strong> A production fact nobody has checked and a business decision nobody has taken are not closed by writing more. Scoring them as missing coverage implies the wrong remedy.</li>
+</ol>
+<p>State the gap instead: which section, what is missing, and whether it is missing documentation, an unverified production fact, or a decision nobody has taken.</p>
+</div>
+</section>
+
+</div>
+</body>
+</html>
