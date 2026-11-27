@@ -1,6 +1,6 @@
 # Nico Nelissen | Portfolio
 
-AI Engineer | Agent orchestration, MCP tooling, Snowflake Cortex and data platforms. Based in Swellendam, South Africa, and open to remote roles.
+DevOps & Platform Engineer | SQL and Azure | Data apps, AI integrations and scalable business systems | Technical writing. Based in Swellendam, South Africa, and open to remote roles.
 
 **View the portfolio:** https://niconelissen.github.io/nico-nelissen-portfolio/
 
